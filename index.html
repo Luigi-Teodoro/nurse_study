@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nurse Study · Inglés para Enfermería</title>
+  <meta name="description" content="Practica inglés de enfermería como si fuera tu examen real: vocabulario, pronunciación, reading, listening y armado de oraciones con corrección automática.">
+  <link rel="icon" type="image/jpeg" href="logo_nude.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#" onclick="event.preventDefault(); App.home()"><img class="brand-logo" src="logo_nude.jpg" alt="Logo Nurse Study"> <span>Nurse<b>Study</b></span></a>
+      <nav id="nav" class="nav"></nav>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div id="modal" class="modal hidden"><div class="modal-card" id="modal-card"></div></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
