@@ -42,6 +42,142 @@ const saveCustom = c => LS.set('custom', c);
 const getMaterials = () => LS.get('materials', []);
 const saveMaterials = m => LS.set('materials', m);
 
+/* ---------------- Idiomas ---------------- */
+const LANGUAGES = {
+  es: { label: 'Español', short: 'ES' },
+  en: { label: 'English', short: 'EN' },
+  pt: { label: 'Português', short: 'PT' },
+  zh: { label: '中文', short: 'ZH' }
+};
+
+const UI = {
+  es: {
+    students: 'Estudiantes', teachers: 'Docentes', login: 'Ingresar', logout: 'Salir',
+    student: 'Estudiante', teacher: 'Docente', studentRole: 'Soy estudiante', teacherRole: 'Soy docente',
+    language: 'Idioma',
+    pill: '✚ Inglés para Enfermería',
+    h1a: 'Practica como si fuera tu ', h1b: 'examen real',
+    lead: 'Nurse Study te prepara con cuestionarios de vocabulario, pronunciación, reading, listening y armado de oraciones. Corrección inmediata, nota al instante y sabes exactamente qué repasar.',
+    noInstall: 'Sin instalar nada · Funciona en el navegador · Gratis',
+    studentEyebrow: 'Para el estudiante', studentTitle: 'Llega seguro y saca alta nota',
+    studentLead: 'No es solo aprender palabras: entras y practicas como si fuera tu examen.',
+    teacherEyebrow: 'Para el docente', teacherTitle: 'Ya no tienes que corregir a mano',
+    teacherLead: 'Sube tu contenido, genera exámenes en segundos y mira el avance de cada estudiante.',
+    howEyebrow: 'Cómo funciona', howTitle: 'Tres pasos',
+    ctaTitle: '¿Listo para tu próxima práctica?',
+    ctaLead: 'Entra y haz tu primer simulacro en menos de un minuto.',
+    ctaButton: 'Empezar a practicar',
+    footer: 'Prototipo · los datos se guardan en este navegador',
+    enterAs: 'Ingresar como', enterName: 'Escribe tu nombre para guardar tus',
+    practiceAndGrades: 'prácticas y notas', exams: 'exámenes', name: 'Nombre',
+    enterNamePlaceholderStudent: 'Ej. Juan', enterNamePlaceholderTeacher: 'Ej. Prof. Ramírez',
+    cancel: 'Cancelar', enter: 'Entrar', areYou: '¿Eres', switchHere: 'Ingresa aquí'
+  },
+  en: {
+    students: 'Students', teachers: 'Teachers', login: 'Sign in', logout: 'Sign out',
+    student: 'Student', teacher: 'Teacher', studentRole: 'I am a student', teacherRole: 'I am a teacher',
+    language: 'Language',
+    pill: '✚ English for Nursing',
+    h1a: 'Practice as if it were your ', h1b: 'real exam',
+    lead: 'Nurse Study prepares you with vocabulary, pronunciation, reading, listening and sentence-building exercises. Instant correction, immediate scores and a clear idea of what to review.',
+    noInstall: 'Nothing to install · Works in your browser · Free',
+    studentEyebrow: 'For students', studentTitle: 'Get confident and earn a high score',
+    studentLead: 'It is more than learning words: practice as if you were taking the real exam.',
+    teacherEyebrow: 'For teachers', teacherTitle: 'No more manual grading',
+    teacherLead: 'Upload your content, create exams in seconds and monitor every student.',
+    howEyebrow: 'How it works', howTitle: 'Three steps',
+    ctaTitle: 'Ready for your next practice?',
+    ctaLead: 'Start your first mock exam in less than a minute.',
+    ctaButton: 'Start practicing',
+    footer: 'Prototype · data is saved in this browser',
+    enterAs: 'Sign in as', enterName: 'Enter your name to save your',
+    practiceAndGrades: 'practice sessions and scores', exams: 'exams', name: 'Name',
+    enterNamePlaceholderStudent: 'e.g. John', enterNamePlaceholderTeacher: 'e.g. Prof. Smith',
+    cancel: 'Cancel', enter: 'Enter', areYou: 'Are you', switchHere: 'Sign in here'
+  },
+  pt: {
+    students: 'Estudantes', teachers: 'Professores', login: 'Entrar', logout: 'Sair',
+    student: 'Estudante', teacher: 'Professor', studentRole: 'Sou estudante', teacherRole: 'Sou professor',
+    language: 'Idioma',
+    pill: '✚ Inglês para Enfermagem',
+    h1a: 'Pratique como se fosse seu ', h1b: 'exame real',
+    lead: 'O Nurse Study prepara você com vocabulário, pronúncia, leitura, compreensão auditiva e exercícios de frases. Correção imediata, nota na hora e conteúdo claro para revisar.',
+    noInstall: 'Sem instalar nada · Funciona no navegador · Grátis',
+    studentEyebrow: 'Para estudantes', studentTitle: 'Chegue seguro e tire uma nota alta',
+    studentLead: 'Não é só aprender palavras: pratique como em uma prova de verdade.',
+    teacherEyebrow: 'Para professores', teacherTitle: 'Não precisa mais corrigir manualmente',
+    teacherLead: 'Envie seu conteúdo, gere provas em segundos e acompanhe cada estudante.',
+    howEyebrow: 'Como funciona', howTitle: 'Três etapas',
+    ctaTitle: 'Pronto para sua próxima prática?',
+    ctaLead: 'Faça seu primeiro simulado em menos de um minuto.',
+    ctaButton: 'Começar a praticar',
+    footer: 'Protótipo · os dados ficam guardados neste navegador',
+    enterAs: 'Entrar como', enterName: 'Escreva seu nome para salvar suas',
+    practiceAndGrades: 'práticas e notas', exams: 'provas', name: 'Nome',
+    enterNamePlaceholderStudent: 'Ex. João', enterNamePlaceholderTeacher: 'Ex. Prof. Souza',
+    cancel: 'Cancelar', enter: 'Entrar', areYou: 'Você é', switchHere: 'Entre aqui'
+  },
+  zh: {
+    students: '学生', teachers: '教师', login: '登录', logout: '退出',
+    student: '学生', teacher: '教师', studentRole: '我是学生', teacherRole: '我是教师',
+    language: '语言',
+    pill: '✚ 护理英语',
+    h1a: '像参加', h1b: '真实考试一样练习',
+    lead: 'Nurse Study 可帮助你练习护理词汇、发音、阅读、听力和句子组词，并提供即时批改、实时评分以及需要复习的重点。',
+    noInstall: '无需安装 · 浏览器即可使用 · 免费',
+    studentEyebrow: '面向学生', studentTitle: '增强信心并取得高分',
+    studentLead: '不只是学习单词，更是在真实考试的形式中进行练习。',
+    teacherEyebrow: '面向教师', teacherTitle: '无需手动批改',
+    teacherLead: '上传内容、几秒内生成考试并查看每位学生的学习进度。',
+    howEyebrow: '使用方法', howTitle: '三个步骤',
+    ctaTitle: '准备好开始下一次练习了吗？',
+    ctaLead: '一分钟内完成第一次模拟测试。',
+    ctaButton: '开始练习',
+    footer: '原型 · 数据保存在此浏览器中',
+    enterAs: '登录身份', enterName: '输入姓名以保存您的',
+    practiceAndGrades: '练习和成绩', exams: '考试', name: '姓名',
+    enterNamePlaceholderStudent: '例如：小明', enterNamePlaceholderTeacher: '例如：王老师',
+    cancel: '取消', enter: '进入', areYou: '你是', switchHere: '在这里登录'
+  }
+};
+
+let currentLang = LS.get('language', 'es');
+if (!LANGUAGES[currentLang]) currentLang = 'es';
+const t = key => UI[currentLang][key] || UI.es[key] || key;
+
+function languageSelector() {
+  return `<label class="language-picker" title="${esc(t('language'))}">
+    <span aria-hidden="true">🌐</span>
+    <select id="language-select" aria-label="${esc(t('language'))}" onchange="App.setLanguage(this.value)">
+      ${Object.entries(LANGUAGES).map(([code, lang]) => `<option value="${code}" ${code === currentLang ? 'selected' : ''}>${lang.label}</option>`).join('')}
+    </select>
+  </label>`;
+}
+
+function applyDocumentLanguage() {
+  document.documentElement.lang = currentLang;
+  const titles = {
+    es: ['Nurse Study · Inglés para Enfermería', 'Practica inglés de enfermería como si fuera tu examen real: vocabulario, pronunciación, reading, listening y armado de oraciones con corrección automática.'],
+    en: ['Nurse Study · English for Nursing', 'Practice nursing English like a real exam: vocabulary, pronunciation, reading, listening and sentence building with automatic feedback.'],
+    pt: ['Nurse Study · Inglês para Enfermagem', 'Pratique inglês para enfermagem como em uma prova real: vocabulário, pronúncia, leitura, compreensão auditiva e frases com correção automática.'],
+    zh: ['Nurse Study · 护理英语', '像参加真实考试一样练习护理英语：词汇、发音、阅读、听力和句子组词，并提供自动批改。']
+  };
+  document.title = titles[currentLang][0];
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.content = titles[currentLang][1];
+}
+
+const MODULE_LABELS = {
+  es: { vocab: 'Vocabulario', pron: 'Pronunciación', reading: 'Reading', listening: 'Listening', order: 'Armar oraciones' },
+  en: { vocab: 'Vocabulary', pron: 'Pronunciation', reading: 'Reading', listening: 'Listening', order: 'Build sentences' },
+  pt: { vocab: 'Vocabulário', pron: 'Pronúncia', reading: 'Leitura', listening: 'Compreensão auditiva', order: 'Montar frases' },
+  zh: { vocab: '词汇', pron: '发音', reading: '阅读', listening: '听力', order: '组句练习' }
+};
+
+function applyModuleTranslations() {
+  Object.assign(TYPE_LABEL, MODULE_LABELS[currentLang]);
+}
+
 /* ---------------- Utilidades ---------------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -307,13 +443,15 @@ function go(fn) { fn(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }
 function renderNav(u) {
   const nav = $('#nav');
   if (!u) {
-    nav.innerHTML = `<a href="#estudiantes" class="nav-link">Estudiantes</a><a href="#docentes" class="nav-link">Docentes</a>
-      <button class="btn primary sm" onclick="App.login('student')">Ingresar</button>`;
+    nav.innerHTML = `<a href="#estudiantes" class="nav-link">${t('students')}</a><a href="#docentes" class="nav-link">${t('teachers')}</a>
+      ${languageSelector()}
+      <button class="btn primary sm" onclick="App.login('student')">${t('login')}</button>`;
     return;
   }
-  const role = u.role === 'student' ? 'Estudiante' : 'Docente';
+  const role = u.role === 'student' ? t('student') : t('teacher');
   nav.innerHTML = `<span class="user-chip"><span class="avatar">${esc(u.name[0].toUpperCase())}</span><span><b>${esc(u.name)}</b><small>${role}</small></span></span>
-    <button class="btn ghost sm" onclick="App.logout()">Salir</button>`;
+    ${languageSelector()}
+    <button class="btn ghost sm" onclick="App.logout()">${t('logout')}</button>`;
 }
 
 /* ---------------- Landing ---------------- */
@@ -323,14 +461,14 @@ function viewLanding() {
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="pill">✚ Inglés para Enfermería</span>
-        <h1>Practica como si fuera tu <span class="hl">examen real</span>.</h1>
-        <p class="lead">Nurse Study te prepara con cuestionarios de vocabulario, pronunciación, reading, listening y armado de oraciones. Corrección inmediata, nota al instante y sabes exactamente qué repasar.</p>
+        <span class="pill">${t('pill')}</span>
+        <h1>${t('h1a')}<span class="hl">${t('h1b')}</span>.</h1>
+        <p class="lead">${t('lead')}</p>
         <div class="row gap wrap">
-          <button class="btn primary lg" onclick="App.login('student')">👩‍🎓 Soy estudiante</button>
-          <button class="btn outline lg" onclick="App.login('teacher')">👩‍🏫 Soy docente</button>
+          <button class="btn primary lg" onclick="App.login('student')">👩‍🎓 ${t('studentRole')}</button>
+          <button class="btn outline lg" onclick="App.login('teacher')">👩‍🏫 ${t('teacherRole')}</button>
         </div>
-        <p class="tiny muted">Sin instalar nada · Funciona en el navegador · Gratis</p>
+        <p class="tiny muted">${t('noInstall')}</p>
       </div>
       <div class="hero-visual">
         <div class="mock-card main">
@@ -346,8 +484,8 @@ function viewLanding() {
   </section>
 
   <section class="container section" id="estudiantes">
-    <div class="section-head"><span class="eyebrow">Para el estudiante</span><h2>Llega seguro y saca alta nota</h2>
-    <p class="muted">No es solo aprender palabras: entras y practicas como si fuera tu examen.</p></div>
+    <div class="section-head"><span class="eyebrow">${t('studentEyebrow')}</span><h2>${t('studentTitle')}</h2>
+    <p class="muted">${t('studentLead')}</p></div>
     <div class="grid3">
       ${feat('🎯', 'Practica antes del examen', 'Simulacros con el mismo formato del examen real para que llegues con confianza.')}
       ${feat('⚡', 'Corrección automática', 'Al terminar ves tu nota (ej. 18/20), qué fallaste, cuál era la correcta y qué tema repasar.')}
@@ -360,8 +498,8 @@ function viewLanding() {
 
   <section class="band" id="docentes">
     <div class="container section">
-      <div class="section-head"><span class="eyebrow">Para el docente</span><h2>Ya no tienes que corregir a mano</h2>
-      <p class="muted">Sube tu contenido, genera exámenes en segundos y mira el avance de cada estudiante.</p></div>
+      <div class="section-head"><span class="eyebrow">${t('teacherEyebrow')}</span><h2>${t('teacherTitle')}</h2>
+      <p class="muted">${t('teacherLead')}</p></div>
       <div class="grid4">
         ${feat('📚', 'Sube tu contenido', 'Lecturas, vocabulario de la semana, audios y tus propias preguntas.')}
         ${feat('🪄', 'Examen automático', 'Eliges el tema (ej. Signos Vitales) y cuántas preguntas: el sistema lo genera solo.')}
@@ -377,18 +515,18 @@ function viewLanding() {
   </section>
 
   <section class="container section">
-    <div class="section-head"><span class="eyebrow">Cómo funciona</span><h2>Tres pasos</h2></div>
+    <div class="section-head"><span class="eyebrow">${t('howEyebrow')}</span><h2>${t('howTitle')}</h2></div>
     <div class="steps">
       <div class="step"><span>1</span><h3>El docente sube y programa</h3><p class="muted">Elige tema y número de preguntas. El examen se genera solo.</p></div>
       <div class="step"><span>2</span><h3>El estudiante practica</h3><p class="muted">Responde vocabulario, audios, lecturas y oraciones desde cualquier dispositivo.</p></div>
       <div class="step"><span>3</span><h3>Nota y retroalimentación</h3><p class="muted">Corrección inmediata para el estudiante y reporte para el docente.</p></div>
     </div>
     <div class="cta card">
-      <div><h2>¿Listo para tu próxima práctica?</h2><p class="muted">Entra y haz tu primer simulacro en menos de un minuto.</p></div>
-      <button class="btn primary lg" onclick="App.login('student')">Empezar a practicar</button>
+      <div><h2>${t('ctaTitle')}</h2><p class="muted">${t('ctaLead')}</p></div>
+      <button class="btn primary lg" onclick="App.login('student')">${t('ctaButton')}</button>
     </div>
   </section>
-  <footer class="footer"><div class="container row between wrap"><span class="footer-brand"><img src="logo_nude.jpg" alt=""> <span>Nurse<b>Study</b> · Inglés para Enfermería</span></span><span class="muted small">Prototipo · los datos se guardan en este navegador</span></div></footer>`;
+  <footer class="footer"><div class="container row between wrap"><span class="footer-brand"><img src="logo_nude.jpg" alt=""> <span>Nurse<b>Study</b> · ${t('pill').replace('✚ ', '')}</span></span><span class="muted small">${t('footer')}</span></div></footer>`;
 }
 
 /* ---------------- Componentes ---------------- */
@@ -828,13 +966,22 @@ function readMcq(p) {
 }
 
 const App = {
+  setLanguage(lang) {
+    if (!LANGUAGES[lang]) return;
+    currentLang = lang;
+    LS.set('language', lang);
+    applyDocumentLanguage();
+    applyModuleTranslations();
+    render();
+  },
   login(role) {
-    const label = role === 'student' ? 'estudiante' : 'docente';
-    openModal(`<h3>${role === 'student' ? '👩‍🎓' : '👩‍🏫'} Ingresar como ${label}</h3>
-      <p class="muted small">Escribe tu nombre para guardar tus ${role === 'student' ? 'prácticas y notas' : 'exámenes'}.</p>
-      <div class="field"><label>Nombre</label><input id="login-name" placeholder="${role === 'student' ? 'Ej. Juan' : 'Ej. Prof. Ramírez'}" onkeydown="if(event.key==='Enter')App.doLogin('${role}')"></div>
-      <div class="role-switch">¿Eres ${role === 'student' ? 'docente' : 'estudiante'}? <button class="link" onclick="App.login('${role === 'student' ? 'teacher' : 'student'}')">Ingresa aquí</button></div>
-      <div class="row end gap"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="App.doLogin('${role}')">Entrar</button></div>`);
+    const roleLabel = role === 'student' ? t('student') : t('teacher');
+    const alternateRole = role === 'student' ? t('teacher') : t('student');
+    openModal(`<h3>${role === 'student' ? '👩‍🎓' : '👩‍🏫'} ${t('enterAs')} ${roleLabel}</h3>
+      <p class="muted small">${t('enterName')} ${role === 'student' ? t('practiceAndGrades') : t('exams')}.</p>
+      <div class="field"><label>${t('name')}</label><input id="login-name" placeholder="${role === 'student' ? t('enterNamePlaceholderStudent') : t('enterNamePlaceholderTeacher')}" onkeydown="if(event.key==='Enter')App.doLogin('${role}')"></div>
+      <div class="role-switch">${t('areYou')} ${alternateRole}? <button class="link" onclick="App.login('${role === 'student' ? 'teacher' : 'student'}')">${t('switchHere')}</button></div>
+      <div class="row end gap"><button class="btn ghost" onclick="closeModal()">${t('cancel')}</button><button class="btn primary" onclick="App.doLogin('${role}')">${t('enter')}</button></div>`);
     setTimeout(() => $('#login-name')?.focus(), 50);
   },
   doLogin(role) {
@@ -1037,5 +1184,7 @@ window.closeModal = closeModal;
 /* ---------------- Inicio ---------------- */
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+applyDocumentLanguage();
+applyModuleTranslations();
 seed();
 render();
